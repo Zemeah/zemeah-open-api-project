@@ -1,3 +1,5 @@
+
+//Fetch the Current weather for Dallas, Texas
 function fetchCurrentWeather() {
   fetch("https://api.open-meteo.com/v1/forecast?latitude=32.7767&longitude=-96.7970&current_weather=true&temperature_unit=fahrenheit")
     .then(function(response) {
@@ -14,6 +16,7 @@ function fetchCurrentWeather() {
   });
 }
 
+//Display the current weather for Dallas
 function displayWeather(temp,wind) {
   let container = document.getElementById("weather-container");
 
@@ -26,6 +29,7 @@ function displayWeather(temp,wind) {
   `;
 }
 
+//Fetch a 3-day forecast for Dallas
 function fetchForecast() {
   fetch("https://api.open-meteo.com/v1/forecast?latitude=32.7767&longitude=-96.7970&daily=temperature_2m_max,temperature_2m_min&temperature_unit=fahrenheit&timezone=auto")
     .then(function (response) {
@@ -39,6 +43,7 @@ function fetchForecast() {
     })
 }
 
+//Display the 3-day forecast
 function displayForecast(daily) {
   let container = document.getElementById("weather-container");
 
@@ -54,6 +59,8 @@ function displayForecast(daily) {
     `;
   }
 }
+
+//Add event listeners to buttons(Switches weather and forecast)
 
 document.getElementById("weatherBtn")
   .addEventListener("click", fetchCurrentWeather);
